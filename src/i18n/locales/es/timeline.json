@@ -3,6 +3,8 @@
 		"addZoom": "Agregar un zoom en el momento actual",
 		"autoFocusAll": "Enfoque automático de todos los zooms",
 		"autoFocusAllTip": "Todos los zooms siguen el cursor. Desactivado: tú eliges el enfoque de cada zoom.",
+		"skimming": "Previsualización al pasar",
+		"skimmingTip": "Previsualización al pasar: pasa el ratón sobre la línea de tiempo para ver ese fotograma sin hacer clic. Al salir de la línea de tiempo se vuelve al cabezal.",
 		"clearTimeline": "Quitar todos los zooms, recortes, velocidades, anotaciones y Cámara a pantalla completa. Se conservan clips, audio y subtítulos.",
 		"addTrim": "Agregar un recorte: quita una parte del video en el momento actual",
 		"addAnnotation": "Agregar texto, una flecha, una imagen o un desenfoque en el momento actual",

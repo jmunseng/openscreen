@@ -3,6 +3,8 @@
 		"addZoom": "Şu anki zamanda yakınlaştırma ekle",
 		"autoFocusAll": "Tüm yakınlaştırmalar için Otomatik Odak",
 		"autoFocusAllTip": "Tüm yakınlaştırmalar imleci takip eder. Kapalı: her yakınlaştırmanın odağını siz seçersiniz.",
+		"skimming": "Üzerine gelince önizleme",
+		"skimmingTip": "Üzerine gelince önizleme: o kareyi görmek için fareyi zaman çizelgesinde gezdirin, tıklamanız gerekmez. Zaman çizelgesinden çıkınca oynatma başlığına dönülür.",
 		"clearTimeline": "Tüm yakınlaştırma, kırpma, hız, açıklama ve Tam Ekran Kamera öğelerini kaldır. Klipler, ses ve altyazılar kalır.",
 		"addTrim": "Kırpma ekle: videonun bir bölümünü şu anki zamanda çıkarır",
 		"addAnnotation": "Şu anki zamanda metin, ok, resim veya bulanıklık ekle",

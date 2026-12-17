@@ -149,4 +149,18 @@ describe("user preferences", () => {
 
 		expect(loadUserPreferences().autoTranscribe).toBe(true);
 	});
+
+	it("leaves timeline skimming off until it is turned on, then remembers it", () => {
+		expect(loadUserPreferences().timelineSkimming).toBe(false);
+
+		saveUserPreferences({ timelineSkimming: true });
+
+		expect(loadUserPreferences().timelineSkimming).toBe(true);
+	});
+
+	it("falls back to skimming off for invalid stored values", () => {
+		localStorage.setItem("openscreen_user_preferences", JSON.stringify({ timelineSkimming: 1 }));
+
+		expect(loadUserPreferences().timelineSkimming).toBe(false);
+	});
 });

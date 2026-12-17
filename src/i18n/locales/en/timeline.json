@@ -3,6 +3,8 @@
 		"addZoom": "Add a zoom at the current time",
 		"autoFocusAll": "Auto-Focus for all zooms",
 		"autoFocusAllTip": "All zooms follow the cursor. Off: you choose the focus of each zoom.",
+		"skimming": "Skimming",
+		"skimmingTip": "Skimming: hover the timeline to preview that frame, no click needed. Leave the timeline to return to the playhead.",
 		"clearTimeline": "Remove all zooms, trims, speeds, annotations and Full Camera. Clips, audio and captions stay.",
 		"addTrim": "Add a trim: removes a section of the video at the current time",
 		"addAnnotation": "Add text, an arrow, an image or a blur at the current time",

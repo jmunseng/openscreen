@@ -1501,3 +1501,35 @@ describe("V4Timeline zoom trails", () => {
 		expect(trail("out").querySelector("[data-zoom-trail-cut]")).toBeNull();
 	});
 });
+
+describe("skimming", () => {
+	it("previews the hovered frame once switched on, then returns to the playhead on leave", () => {
+		vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
+			cb(0);
+			return 1;
+		});
+		useProjectStore.setState({ currentTimeSec: 300 });
+		const { clipEls, setCurrentTime } = renderTimeline();
+		const toggle = screen.getByTestId("toggle-skimming");
+		expect(toggle).toHaveAttribute("aria-pressed", "false");
+
+		// Off by default: hovering seeks nothing.
+		fireEvent.pointerMove(clipEls[0], { clientX: VIEWPORT_PX / 2, buttons: 0 });
+		expect(setCurrentTime).not.toHaveBeenCalled();
+
+		fireEvent.click(toggle);
+		expect(toggle).toHaveAttribute("aria-pressed", "true");
+		fireEvent.pointerMove(clipEls[0], { clientX: VIEWPORT_PX / 2, buttons: 0 });
+		expect(setCurrentTime).toHaveBeenLastCalledWith(TOTAL_SEC / 2);
+
+		fireEvent.pointerLeave(clipEls[0], { relatedTarget: document.body });
+		expect(setCurrentTime).toHaveBeenLastCalledWith(300);
+
+		// A press on a clip (which seeks nothing itself) still keeps the skimmed frame.
+		fireEvent.pointerMove(clipEls[0], { clientX: VIEWPORT_PX / 4, buttons: 0 });
+		expect(setCurrentTime).toHaveBeenLastCalledWith(TOTAL_SEC / 4);
+		fireEvent.pointerDown(clipEls[0], { clientX: VIEWPORT_PX / 4, button: 0 });
+		fireEvent.pointerLeave(clipEls[0], { relatedTarget: document.body });
+		expect(setCurrentTime).toHaveBeenLastCalledWith(TOTAL_SEC / 4);
+	});
+});

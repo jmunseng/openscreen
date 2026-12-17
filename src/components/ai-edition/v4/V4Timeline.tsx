@@ -10,6 +10,7 @@ import {
 	Music,
 	PanelsTopLeft,
 	Pencil,
+	ScanEye,
 	Scissors,
 	Sparkles,
 	Trash2,
@@ -85,12 +86,14 @@ import {
 	zoomTransitions,
 } from "@/lib/ai-edition/timeline/zoom-transitions";
 import { formatBinding } from "@/lib/shortcuts";
+import { loadUserPreferences, saveUserPreferences } from "@/lib/userPreferences";
 import { nativeBridgeClient } from "@/native/client";
 import { TransportBar } from "../TransportBar";
 import type { VideoSource } from "../VirtualPreview";
 import styles from "./EditorShellV4.module.css";
 import { LayoutLane } from "./LayoutLane";
 import { LayoutPicker } from "./LayoutPicker";
+import { useTimelineSkim } from "./useTimelineSkim";
 
 // The AI option's prompt — sent straight to the chat agent via the prompt-bus.
 //
@@ -285,6 +288,9 @@ interface PlayheadOverlayProps {
 	canvasStyle: React.CSSProperties;
 	onPointerDown: (e: ReactPointerEvent) => void;
 	playheadRef?: React.MutableRefObject<HTMLDivElement | null>;
+	/** The skimmer line. Positioned and shown by `useTimelineSkim` writing its style, so the
+	 *  overlay never re-renders as the pointer moves. */
+	skimmerRef?: React.MutableRefObject<HTMLSpanElement | null>;
 }
 
 /**
@@ -309,12 +315,16 @@ const PlayheadOverlay = memo(function PlayheadOverlay({
 	canvasStyle,
 	onPointerDown,
 	playheadRef,
+	skimmerRef,
 }: PlayheadOverlayProps) {
 	const storeTimeSec = useProjectStore((s) => s.currentTimeSec);
 	const pct = ((overrideTimeSec ?? storeTimeSec) / totalSec) * 100;
 	return (
 		<div className={styles.tlPlayheadLayer} aria-hidden>
 			<div className={styles.tlCanvas} style={canvasStyle}>
+				{/* A span, not a div: the playhead is this canvas's one div child, which is how
+				    tests (and anything else outside) find it. */}
+				{skimmerRef ? <span ref={skimmerRef} className={styles.tlSkimmer} /> : null}
 				<div ref={playheadRef} className={styles.tlPlayhead} style={{ left: `${pct}%` }}>
 					<span
 						className={styles.tlPlayheadHead}
@@ -951,6 +961,29 @@ export function V4Timeline({
 		},
 		[setCurrentTime, total, canSeek, seekEpochRef],
 	);
+
+	// Skimming (Final Cut Pro's name for it): the preview follows the mouse over the timeline,
+	// no click needed. A UI preference, not a project setting — it changes how this machine's
+	// editor reacts to the mouse, never what a project exports.
+	const [skimEnabled, setSkimEnabled] = useState(() => loadUserPreferences().timelineSkimming);
+	const toggleSkim = useCallback(() => {
+		setSkimEnabled((on) => {
+			saveUserPreferences({ timelineSkimming: !on });
+			return !on;
+		});
+	}, []);
+	const skimmerElRef = useRef<HTMLSpanElement | null>(null);
+	const getPlayheadSec = useCallback(() => useProjectStore.getState().currentTimeSec, []);
+	const skim = useTimelineSkim({
+		enabled: skimEnabled && showLanes,
+		playing,
+		totalSec: total,
+		canvasRef,
+		skimmerRef: skimmerElRef,
+		seek: setCurrentTime,
+		canSeek,
+		getPlayheadSec,
+	});
 
 	// Mousedown anywhere on the empty timeline (ruler, lanes background, or
 	// the playhead head itself) seeks immediately AND arms a scrub drag —
@@ -2321,6 +2354,18 @@ export function V4Timeline({
 									<Crosshair size={16} />
 								</button>
 							</Tooltip>
+							<Tooltip content={t("buttons.skimmingTip")}>
+								<button
+									type="button"
+									className={styles.tlToolBtn}
+									aria-pressed={skimEnabled}
+									aria-label={t("buttons.skimming")}
+									data-testid="toggle-skimming"
+									onClick={toggleSkim}
+								>
+									<ScanEye size={16} />
+								</button>
+							</Tooltip>
 							<Popover open={canChangeLayout && layoutOpen} onOpenChange={setLayoutOpen}>
 								<Tooltip
 									content={t("layouts.changeHere")}
@@ -2412,7 +2457,16 @@ export function V4Timeline({
 			    (below) can span both — one continuous line whose head aligns with the
 			    clips regardless of the tracks' scrollbar (scrollbar-gutter keeps all
 			    three canvases the same width). */}
-			<div className={styles.tlBody}>
+			<div
+				className={styles.tlBody}
+				onPointerMove={skim.onPointerMove}
+				onPointerLeave={skim.onPointerLeave}
+				// Capture, so it runs before a clip, a pill or the scrub handler claims the press: a
+				// click anywhere on the timeline while skimming keeps the frame it was showing.
+				onPointerDownCapture={(e) => {
+					if (e.button === 0) skim.commit();
+				}}
+			>
 				{/* Fixed ruler header: the ruler ticks stay pinned right below the toolbar
 			    so they don't scroll off when the panel is short — only the lanes/clips
 			    below scroll. Shares the tracks' zoom/pan transform so ticks line up. */}
@@ -2748,10 +2802,13 @@ export function V4Timeline({
 				{showLanes ? (
 					<PlayheadOverlay
 						totalSec={total}
-						overrideTimeSec={scrubbingTimeSec}
+						// While skimming the store holds the skimmed time: the playhead stays on the
+						// anchor, and the skimmer line marks the frame being shown.
+						overrideTimeSec={scrubbingTimeSec ?? skim.anchorSec}
 						canvasStyle={canvasStyle}
 						onPointerDown={startScrub}
 						playheadRef={playheadElRef}
+						skimmerRef={skimmerElRef}
 					/>
 				) : null}
 			</div>

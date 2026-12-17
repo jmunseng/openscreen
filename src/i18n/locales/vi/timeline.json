@@ -3,6 +3,8 @@
 		"addZoom": "Thêm thu phóng tại thời điểm hiện tại",
 		"autoFocusAll": "Lấy nét tự động cho mọi thu phóng",
 		"autoFocusAllTip": "Mọi thu phóng đều theo con trỏ. Tắt: bạn chọn điểm lấy nét cho từng thu phóng.",
+		"skimming": "Xem trước khi rê chuột",
+		"skimmingTip": "Xem trước khi rê chuột: rê chuột trên dòng thời gian để xem khung hình đó mà không cần nhấp. Rời khỏi dòng thời gian để quay về đầu phát.",
 		"clearTimeline": "Xóa mọi thu phóng, đoạn cắt, thay đổi tốc độ, chú thích và Camera Toàn màn hình. Clip, âm thanh và phụ đề được giữ lại.",
 		"addTrim": "Thêm cắt: xóa một đoạn video tại thời điểm hiện tại",
 		"addAnnotation": "Thêm văn bản, mũi tên, hình ảnh hoặc làm mờ tại thời điểm hiện tại",

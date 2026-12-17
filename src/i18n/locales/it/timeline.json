@@ -3,6 +3,8 @@
 		"addZoom": "Aggiungi uno zoom nel momento attuale",
 		"autoFocusAll": "Messa a fuoco auto per tutti gli zoom",
 		"autoFocusAllTip": "Tutti gli zoom seguono il cursore. Disattivo: scegli tu il fuoco di ogni zoom.",
+		"skimming": "Skimming",
+		"skimmingTip": "Skimming: passa il mouse sulla timeline per vedere quel fotogramma senza cliccare. Uscendo dalla timeline si torna alla testina di riproduzione.",
 		"clearTimeline": "Rimuovi tutti gli zoom, tagli, velocità, annotazioni e Camera a schermo intero. Clip, audio e sottotitoli restano.",
 		"addTrim": "Aggiungi un taglio: rimuove una parte del video nel momento attuale",
 		"addAnnotation": "Aggiungi testo, una freccia, un'immagine o una sfocatura nel momento attuale",

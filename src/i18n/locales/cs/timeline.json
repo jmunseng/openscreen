@@ -3,6 +3,8 @@
 		"addZoom": "Přidat přiblížení v aktuálním čase",
 		"autoFocusAll": "Automatické zaostření všech přiblížení",
 		"autoFocusAllTip": "Všechna přiblížení sledují kurzor. Vypnuto: zaostření každého přiblížení volíte sami.",
+		"skimming": "Náhled pod kurzorem",
+		"skimmingTip": "Náhled pod kurzorem: najeďte myší na časovou osu a uvidíte daný snímek bez kliknutí. Po opuštění časové osy se náhled vrátí na přehrávací hlavu.",
 		"clearTimeline": "Odstranit všechna přiblížení, oříznutí, změny rychlosti, anotace a Celou kameru. Klipy, zvuk a titulky zůstanou.",
 		"addTrim": "Přidat oříznutí: odstraní část videa v aktuálním čase",
 		"addAnnotation": "Přidat text, šipku, obrázek nebo rozmazání v aktuálním čase",

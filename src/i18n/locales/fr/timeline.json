@@ -3,6 +3,8 @@
 		"addZoom": "Ajouter un zoom à l'instant actuel",
 		"autoFocusAll": "Mise au point auto pour tous les zooms",
 		"autoFocusAllTip": "Tous les zooms suivent le curseur. Désactivé : vous choisissez la mise au point de chaque zoom.",
+		"skimming": "Survol",
+		"skimmingTip": "Survol : survolez la timeline pour prévisualiser l'image à cet endroit, sans cliquer. Quittez la timeline pour revenir à la tête de lecture.",
 		"clearTimeline": "Supprimer tous les zooms, coupes, vitesses, annotations et Caméra plein écran. Clips, audio et sous-titres sont conservés.",
 		"addTrim": "Ajouter une coupe : retire une partie de la vidéo à l'instant actuel",
 		"addAnnotation": "Ajouter du texte, une flèche, une image ou un flou à l'instant actuel",

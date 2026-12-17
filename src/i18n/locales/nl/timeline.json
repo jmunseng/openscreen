@@ -3,6 +3,8 @@
 		"addZoom": "Zoom toevoegen op het huidige tijdstip",
 		"autoFocusAll": "Auto-Focus voor alle zooms",
 		"autoFocusAllTip": "Alle zooms volgen de cursor. Uit: je kiest zelf de focus van elke zoom.",
+		"skimming": "Skimmen",
+		"skimmingTip": "Skimmen: beweeg de muis over de tijdlijn om dat beeld te bekijken, zonder te klikken. Verlaat de tijdlijn om terug te gaan naar de afspeelkop.",
 		"clearTimeline": "Alle zooms, trims, snelheden, annotaties en Full Camera verwijderen. Clips, audio en ondertitels blijven staan.",
 		"addTrim": "Trim toevoegen: verwijdert een deel van de video op het huidige tijdstip",
 		"addAnnotation": "Tekst, pijl, afbeelding of blur toevoegen op het huidige tijdstip",

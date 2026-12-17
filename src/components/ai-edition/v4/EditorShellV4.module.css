@@ -1531,6 +1531,22 @@
 	box-shadow: 0 0 18px var(--playhead-glow);
 	pointer-events: none;
 }
+/* Skimming's line: the frame the preview shows while the mouse hovers the timeline.
+   Thinner than the playhead and a different hue, so the two never read as one, and
+   with no head: it is not something to grab. Hidden until useTimelineSkim marks it
+   active, and moved by that hook writing `left` directly. */
+.tlSkimmer {
+	display: none;
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 1px;
+	background: #f2557a;
+	pointer-events: none;
+}
+.tlSkimmer[data-active] {
+	display: block;
+}
 /* Map-pin head: a rounded rectangle that tapers to a point at the bottom, the
    point landing exactly on the top of the line (translate -100%). It therefore
    sits wholly ABOVE the ruler and can't cover the tick labels.

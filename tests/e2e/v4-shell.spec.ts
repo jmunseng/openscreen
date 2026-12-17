@@ -267,6 +267,52 @@ test.describe("v4 editor shell", () => {
 		).toBe(1);
 	});
 
+	test("skimming previews the hovered frame and returns to the playhead on leave", async ({
+		page,
+	}) => {
+		await seedAndOpen(page);
+		const preview = page.getByTestId("preview");
+		const previewTime = async () => Number(await preview.getAttribute("data-current-time-sec"));
+		const clip = page.locator("[data-clip-id]").first();
+		const box = await clip.boundingBox();
+		if (!box) throw new Error("clip has no bounding box");
+		// The one clip spans the whole 600 s timeline, so a fraction across it is that fraction of 600 s.
+		const atFraction = (f: number) => [box.x + box.width * f, box.y + box.height / 2] as const;
+		await expect.poll(previewTime).toBe(0);
+
+		// Off by default: a plain hover leaves the preview alone.
+		await page.mouse.move(...atFraction(0.5), { steps: 5 });
+		await page.waitForTimeout(200);
+		expect(await previewTime()).toBe(0);
+
+		const toggle = page.getByRole("button", { name: "Skimming", exact: true });
+		await toggle.click();
+		await expect(toggle).toHaveAttribute("aria-pressed", "true");
+
+		await page.mouse.move(...atFraction(0.5), { steps: 5 });
+		await expect.poll(previewTime).toBeCloseTo(300, -1);
+		await page.mouse.move(...atFraction(0.25), { steps: 5 });
+		await expect.poll(previewTime).toBeCloseTo(150, -1);
+
+		// Leaving the timeline puts the preview back on the playhead.
+		await toggle.hover();
+		await expect.poll(previewTime).toBe(0);
+
+		// A click while skimming keeps the clicked frame after the pointer leaves.
+		await page.mouse.move(...atFraction(0.75), { steps: 5 });
+		await expect.poll(previewTime).toBeCloseTo(450, -1);
+		await page.mouse.click(...atFraction(0.75));
+		await toggle.hover();
+		await expect.poll(previewTime).toBeCloseTo(450, -1);
+
+		// Remembered across a reload: a UI preference, not a per-session toggle.
+		await page.reload({ waitUntil: "domcontentloaded" });
+		await expect(page.getByRole("button", { name: "Skimming", exact: true })).toHaveAttribute(
+			"aria-pressed",
+			"true",
+		);
+	});
+
 	test("media stage shows each asset's file size, em-dash when unknown", async ({ page }) => {
 		await seedAndOpen(page);
 		await page.getByRole("tab", { name: "Media" }).click();

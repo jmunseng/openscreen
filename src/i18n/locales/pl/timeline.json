@@ -3,6 +3,8 @@
 		"addZoom": "Dodaj powiększenie w bieżącym czasie",
 		"autoFocusAll": "Automatyczne ustawianie ostrości dla wszystkich powiększeń",
 		"autoFocusAllTip": "Wszystkie powiększenia podążają za kursorem. Wyłączone: sam wybierasz ostrość każdego powiększenia.",
+		"skimming": "Podgląd pod kursorem",
+		"skimmingTip": "Podgląd pod kursorem: najedź myszą na oś czasu, aby zobaczyć tę klatkę bez klikania. Po opuszczeniu osi czasu podgląd wraca do głowicy odtwarzania.",
 		"clearTimeline": "Usuń wszystkie powiększenia, przycięcia, zmiany prędkości, adnotacje i Pełną kamerę. Klipy, dźwięk i napisy pozostają.",
 		"addTrim": "Dodaj przycięcie: usuwa fragment wideo w bieżącym czasie",
 		"addAnnotation": "Dodaj tekst, strzałkę, obraz lub rozmycie w bieżącym czasie",

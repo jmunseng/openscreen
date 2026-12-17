@@ -32,6 +32,12 @@ export interface UserPreferences {
 	 * the app off the network for a user who never asks for a transcript (issue #1419).
 	 */
 	autoTranscribe: boolean;
+	/**
+	 * Skimming: the editor preview shows the frame under the mouse while it hovers the
+	 * timeline, without a click (Final Cut Pro's skimming). Off by default, as it changes
+	 * what the preview shows on a plain mouse move.
+	 */
+	timelineSkimming: boolean;
 }
 
 export const DEFAULT_PREFS: UserPreferences = {
@@ -45,6 +51,7 @@ export const DEFAULT_PREFS: UserPreferences = {
 	preferSoftwareEncoder: false,
 	hideSoftwareEncoderFallbackNotice: false,
 	autoTranscribe: true,
+	timelineSkimming: false,
 };
 
 /** Parses stored preferences without throwing on malformed JSON. */
@@ -108,6 +115,10 @@ export function loadUserPreferences(): UserPreferences {
 				: DEFAULT_PREFS.hideSoftwareEncoderFallbackNotice,
 		autoTranscribe:
 			typeof raw.autoTranscribe === "boolean" ? raw.autoTranscribe : DEFAULT_PREFS.autoTranscribe,
+		timelineSkimming:
+			typeof raw.timelineSkimming === "boolean"
+				? raw.timelineSkimming
+				: DEFAULT_PREFS.timelineSkimming,
 	};
 }
 
